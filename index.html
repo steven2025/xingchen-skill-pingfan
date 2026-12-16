@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>平方轮椅出海记 · 跨文化沟通破局之道（互动决策案例）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%234a6cf7'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' font-family='Microsoft YaHei' fill='%23ffd27e'%3E平%3C/text%3E%3C/svg%3E">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { min-height:100vh; background:#0e1420; color:#e8ecf3;
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; }
+  button { font-family:inherit; cursor:pointer; }
+  :root { --accent:#ffd27e; --primary:#4a6cf7; --ink:#101a2b; }
+
+  /* 开始页 */
+  #startScreen { max-width:1060px; margin:0 auto; padding:28px 20px 60px; }
+  .authorbar { background:rgba(59,105,218,.12); border-left:5px solid var(--primary); padding:14px 18px;
+    border-radius:8px; margin-bottom:22px; font-size:14px; line-height:1.9; }
+  .authorbar b { color:#9db7ff; }
+  .caseTitle { text-align:center; margin:16px 0 4px; }
+  .caseTitle h1 { font-size:30px; letter-spacing:2px; }
+  .caseTitle .sub { margin-top:10px; color:#93a3bd; font-size:15px; }
+  .startGrid { display:grid; grid-template-columns:1.15fr 1fr 300px; gap:16px; margin-top:26px; align-items:stretch; }
+  .introCol { background:#161f30; border:1px solid #26334c; border-radius:12px; padding:18px; line-height:1.9; font-size:14px; }
+  .introCol h3 { color:#7ea3ff; font-size:16px; margin-bottom:10px; border-bottom:1px solid #26334c; padding-bottom:8px; }
+  .introCol .em { color:var(--accent); }
+  .kv { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .kv span { font-size:12.5px; border:1px solid #33456a; border-radius:99px; padding:3px 10px; color:#a9b9d4; }
+  .startPanel { background:#141d2e; border:1px solid #2a3a56; border-radius:14px; padding:16px; text-align:center; }
+  .startPanel .panelTitle { font-size:12.5px; color:#8fa0bd; letter-spacing:3px; margin-bottom:8px; }
+  .stopWatch { width:168px; height:168px; margin:2px auto 0; }
+  .stopWatch svg { width:100%; height:100%; display:block; }
+  .dialRing { fill:rgba(10,16,28,.92); stroke:#3a4c6c; stroke-width:5; transition:stroke .4s, filter .4s; }
+  .dialProg { fill:none; stroke:var(--accent); stroke-width:5; stroke-linecap:round; transform:rotate(-90deg);
+    transform-origin:80px 80px; transition:stroke-dashoffset .85s linear; opacity:.9; }
+  .tick { stroke:#5b6c8f; stroke-width:2; } .tick.major { stroke:#9db0cc; stroke-width:3; }
+  .needle { stroke:var(--accent); stroke-width:4; stroke-linecap:round; transform-origin:80px 80px;
+    transition:transform .55s cubic-bezier(.3,1.4,.6,1); }
+  .hub { fill:var(--accent); }
+  .swNum { fill:#f2f5fb; font-size:32px; font-weight:bold; text-anchor:middle; font-family:inherit; }
+  .swUnit { fill:#8fa0bd; font-size:11px; text-anchor:middle; font-family:inherit; }
+  .stopWatch.ready .dialRing { stroke:var(--accent); filter:drop-shadow(0 0 14px rgba(255,210,126,.55)); }
+  #startBtn { width:100%; border:none; border-radius:11px; padding:13px 10px; font-size:16.5px; color:#fff; margin-top:10px;
+    background:linear-gradient(180deg,var(--primary),#2f4bd6); box-shadow:0 6px 18px rgba(74,108,247,.45); }
+  #startBtn:disabled { background:#3a4356; box-shadow:none; cursor:not-allowed; }
+  .countdownHint { color:#8fa0bd; font-size:12px; margin-top:10px; line-height:1.6; }
+  .factsStrip { margin-top:18px; font-size:12.5px; color:#8fa0bd; text-align:center; line-height:1.8; }
+
+  /* 播放器 */
+  #playerScreen { display:none; max-width:1080px; margin:0 auto; padding:14px 14px 40px; }
+  .playerTop { display:flex; justify-content:space-between; align-items:center; padding:0 6px 10px; gap:10px; }
+  .pathChips { display:flex; gap:8px; flex-wrap:wrap; }
+  .chip { font-size:12.5px; padding:5px 12px; border-radius:99px; border:1px solid #35486b; color:#93a3bd; background:#141d2e; }
+  .chip.done { border-color:var(--primary); color:#9cc3ff; background:rgba(63,140,255,.14); }
+  .chip.now { border-color:var(--accent); color:var(--accent); }
+  .topBtns { display:flex; gap:8px; }
+  .miniBtn { background:#1a2438; border:1px solid #2c3b57; color:#aebcd6; border-radius:8px; padding:6px 14px; font-size:13px; white-space:nowrap; }
+  .miniBtn.off { color:#7d8ca6; }
+
+  #stageWrap { position:relative; width:100%; aspect-ratio:16/9; background:#101a2b; border-radius:14px;
+    overflow:hidden; border:1px solid #26334c; box-shadow:0 10px 40px rgba(0,0,0,.45); }
+  #bgLayer { position:absolute; inset:0; opacity:1; transition:opacity .6s ease; }
+  #bgLayer.fade { opacity:0; }
+  #bgImg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    animation:ken 26s ease-in-out infinite alternate; }
+  @keyframes ken { from { transform:scale(1) translateX(0); } to { transform:scale(1.045) translateX(-6px); } }
+  #bgSvgBox { position:absolute; inset:0; display:none; }
+  #bgSvgBox svg { width:100%; height:100%; display:block; }
+  .bgShade { position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(7,11,19,.72) 0%, rgba(7,11,19,.38) 42%, rgba(7,11,19,.82) 100%); }
+  #vignette { position:absolute; inset:0; z-index:3; pointer-events:none; opacity:.34;
+    background:radial-gradient(ellipse at 50% 44%, rgba(0,0,0,0) 50%, rgba(5,9,16,.58) 100%); }
+  .stage { position:absolute; inset:0; padding:34px 42px 96px; opacity:1; transition:opacity .45s; z-index:2; }
+  .stage.fade { opacity:0; }
+  .stageBadge { position:absolute; top:14px; left:16px; font-size:12.5px; color:var(--accent); background:rgba(0,0,0,.4);
+    border:1px solid rgba(255,210,126,.35); border-radius:99px; padding:4px 12px; display:none; z-index:4; }
+  .stageBadge.show { display:inline-block; }
+  .panel { background:rgba(9,15,26,.74); border:1px solid rgba(120,145,190,.28); border-radius:14px; padding:22px 26px; }
+  .fxCenter { height:100%; display:flex; align-items:center; justify-content:center; }
+
+  /* 人物与镜头 */
+  .meeting { height:100%; display:flex; flex-direction:column; align-items:center; position:relative; }
+  .meetHead { width:100%; display:flex; justify-content:space-between; gap:10px; padding:0 2%; font-size:13px; color:#a9b9d4; margin-bottom:6px; }
+  .deptTag { padding:3px 12px; border-radius:6px; white-space:nowrap; }
+  .deptTag.d1 { background:rgba(74,108,247,.22); color:#9cc3ff; border:1px solid rgba(107,140,255,.4); }
+  .deptTag.d2 { background:rgba(255,149,64,.2); color:#ffcf9e; border:1px solid rgba(255,179,102,.4); }
+  .bubble { position:relative; margin-bottom:12px; max-width:360px; background:rgba(255,255,255,.96); color:#26324a;
+    padding:10px 16px; border-radius:12px; font-size:14px; line-height:1.75; box-shadow:0 8px 24px rgba(0,0,0,.5); }
+  .bubble::after { content:""; position:absolute; left:50%; bottom:-9px; transform:translateX(-50%);
+    border:9px solid transparent; border-top-color:rgba(255,255,255,.96); border-bottom:0; }
+  .camLayer { width:100%; margin-top:auto; transition:transform 1.15s cubic-bezier(.22,.61,.36,1); will-change:transform; }
+  .seatRow { display:flex; align-items:flex-end; gap:14px; width:100%; justify-content:space-evenly; padding:0 2%; }
+  .tableBar { width:66%; height:26px; margin:10px auto 0; background:linear-gradient(180deg,#41587f,#243652);
+    border:1px solid #465c84; border-radius:16px; box-shadow:0 12px 26px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.16); }
+  .actor { display:flex; flex-direction:column; align-items:center; transition:transform .4s, opacity .4s; }
+  .actor .avatar { width:120px; height:120px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    border:4px solid rgba(255,255,255,.22); background:#20304c; overflow:hidden; position:relative;
+    box-shadow:0 10px 26px rgba(0,0,0,.5); transition:border-color .3s, box-shadow .3s; }
+  .actor .avatar img { width:100%; height:100%; object-fit:cover; display:block; }
+  .actor .avatar svg { width:100%; height:100%; display:block; }
+  .actor .namePlate { margin-top:9px; background:rgba(6,10,18,.62); border:1px solid rgba(120,145,190,.3);
+    border-radius:99px; padding:4px 14px; text-align:center; line-height:1.35; }
+  .actor .namePlate b { display:block; font-size:14.5px; color:#dfe8f7; font-weight:600; }
+  .actor .namePlate span { display:block; font-size:11.5px; color:#8fa0bd; }
+  .actor.speaking { transform:translateY(-12px) scale(1.07); }
+  .actor.speaking .avatar { border-color:var(--accent); box-shadow:0 0 0 4px rgba(255,210,126,.25), 0 0 36px rgba(255,210,126,.75); }
+  .actor.speaking .namePlate { border-color:rgba(255,210,126,.6); background:rgba(48,36,10,.66); }
+  .actor.speaking .namePlate b { color:#ffe4a8; }
+  .actor.dim { opacity:.46; filter:blur(.55px) saturate(.7); }
+  .actor.dim.mention { opacity:.88; filter:none; transform:translateY(-6px) scale(1.05); }
+  .extraFloat { position:absolute; bottom:84px; right:16px; z-index:4; max-width:300px; }
+  .extraFloat .dataChip { margin-top:0; }
+  .dataChip { margin-top:6px; background:rgba(74,108,247,.28); border:1px solid rgba(107,140,255,.55); color:#d5e2ff;
+    font-size:13px; border-radius:8px; padding:7px 14px; }
+  .soloOffice { height:100%; display:flex; align-items:center; justify-content:center; gap:46px; }
+  .soloOffice .actor .avatar { width:190px; height:190px; border-width:4px; }
+
+  /* 字幕与控制 */
+  #captionBar { position:absolute; left:50%; transform:translateX(-50%); bottom:18px; max-width:calc(100% - 160px);
+    background:rgba(0,0,0,.68); color:#fff; font-size:16.5px; line-height:1.85; padding:10px 24px;
+    border-radius:10px; display:none; z-index:5; }
+  #captionBar.show { display:block; }
+  .cursor { display:inline-block; width:9px; height:20px; background:var(--accent); vertical-align:-3px; margin-left:2px; animation:blink .8s infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  #ctrlBtn { position:absolute; right:16px; bottom:16px; width:46px; height:46px; border-radius:50%;
+    background:rgba(0,0,0,.5); border:2px solid rgba(255,255,255,.35); color:#fff; font-size:17px; z-index:6; }
+
+  /* 叠加层 */
+  .overlay { position:absolute; inset:0; background:rgba(0,0,0,.6); display:none; z-index:10; overflow-y:auto; }
+  .overlay.show { display:flex; align-items:center; justify-content:center; }
+  .ovInner { width:86%; max-width:660px; text-align:center; padding:30px 0; }
+  .ovText { font-size:17.5px; line-height:2; margin-bottom:22px; color:#f2f5fb; }
+  .btnRow { display:flex; flex-direction:column; gap:14px; align-items:center; }
+  .bigBtn { width:100%; max-width:520px; border:none; border-radius:12px; padding:16px 22px; font-size:16px; color:#fff;
+    background:linear-gradient(180deg,var(--primary),#2f4bd6); box-shadow:0 5px 16px rgba(74,108,247,.4); line-height:1.6; }
+  .bigBtn.neutral { background:linear-gradient(180deg,#5a6c8c,#43536f); }
+  .bigBtn.warn { background:linear-gradient(180deg,#c77f2f,#a5611a); }
+  .keyHint { font-size:12.5px; color:#93a3bd; margin-top:14px; }
+  .reviewCard { width:92%; max-width:720px; background:#111a2b; border:1px solid #2c3b57; border-radius:14px;
+    padding:24px 28px; text-align:left; margin:0 auto; }
+  .reviewCard h3 { font-size:19px; color:var(--accent); margin-bottom:4px; }
+  .tagBadge { display:inline-block; font-size:12.5px; border-radius:99px; padding:3px 12px; margin:6px 0 14px; }
+  .tagBadge.fact { background:rgba(123,216,143,.15); border:1px solid rgba(123,216,143,.45); color:#a5e8b2; }
+  .tagBadge.sim { background:rgba(255,210,126,.13); border:1px solid rgba(255,210,126,.45); color:var(--accent); }
+  .reviewP { font-size:14.5px; line-height:1.9; color:#c6d2e8; margin-bottom:12px; }
+  .reviewP b { color:#fff; } .reviewP .lbl { color:#8fa0bd; }
+  .ovFooter { text-align:center; margin-top:20px; display:flex; flex-direction:column; gap:12px; align-items:center; }
+  .reflectCard { width:94%; max-width:760px; background:#111a2b; border:1px solid #2c3b57; border-radius:14px;
+    padding:26px 30px; text-align:left; margin:0 auto; }
+  .reflectCard h3 { color:#9cc3ff; font-size:19px; margin-bottom:6px; }
+  .reflectCard .q { font-size:15.5px; line-height:1.9; margin:14px 0 12px; }
+  .opt { display:flex; align-items:flex-start; gap:10px; background:#182338; border:1px solid #2c3b57;
+    border-radius:9px; padding:11px 14px; margin-bottom:10px; font-size:14px; line-height:1.75; color:#c6d2e8; cursor:pointer; }
+  .opt input { margin-top:5px; accent-color:var(--primary); }
+  .opt.correct { border-color:#52c41a; background:rgba(82,196,26,.1); }
+  .opt.wrong { border-color:#fa541c; background:rgba(250,84,28,.1); }
+  .feedback { display:none; border-radius:10px; padding:14px 16px; font-size:14px; line-height:1.9; margin-top:6px; }
+  .feedback.ok { display:block; background:rgba(82,196,26,.12); border:1px solid rgba(82,196,26,.45); color:#b7eb8f; }
+  .feedback.no { display:block; background:rgba(250,84,28,.12); border:1px solid rgba(250,84,28,.45); color:#ffbf99; }
+  textarea { width:100%; min-height:74px; background:#0d1524; color:#dce6f5; border:1px solid #2c3b57;
+    border-radius:9px; padding:12px; font-size:14px; font-family:inherit; }
+  table.cmp { width:100%; border-collapse:collapse; font-size:13.5px; margin-top:10px; }
+  table.cmp th, table.cmp td { border:1px solid #2c3b57; padding:10px 12px; line-height:1.8; color:#c6d2e8; vertical-align:top; }
+  table.cmp th { background:#182338; color:#9cc3ff; }
+  .tb { font-size:12px; border-radius:99px; padding:2px 10px; }
+  .tb.fact { background:rgba(123,216,143,.15); color:#a5e8b2; border:1px solid rgba(123,216,143,.4); }
+  .tb.sim { background:rgba(255,210,126,.13); color:var(--accent); border:1px solid rgba(255,210,126,.4); }
+  .cmpNote { font-size:13px; color:#8fa0bd; margin-top:14px; line-height:1.9; }
+  /* ===== 案例自定义组件 ===== */
+  .liveRoom { height:100%; display:flex; flex-direction:column; align-items:center; position:relative; }
+  .roomTop { width:100%; display:flex; align-items:center; gap:10px; font-size:12.5px; color:#a9b9d4; padding:0 2%; }
+  .liveBadge { background:rgba(250,84,28,.18); border:1px solid rgba(250,84,28,.5); color:#ffbf99;
+    border-radius:99px; padding:3px 10px; font-size:12px; letter-spacing:1px; }
+  .roomName { letter-spacing:1px; } .roomNote { margin-left:auto; color:#8fa0bd; }
+  .duoRow { display:flex; align-items:flex-end; gap:36px; justify-content:center; width:100%; }
+  .deskBar { width:58%; height:22px; margin:8px auto 0; background:linear-gradient(180deg,#41587f,#243652);
+    border:1px solid #465c84; border-radius:14px; box-shadow:0 12px 26px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.16); }
+  .soloLiveWrap { display:flex; width:100%; height:100%; gap:24px; align-items:flex-end; }
+  .camRight { flex:1; min-width:0; display:flex; justify-content:center; align-items:flex-end; }
+  .camRight .camLayer { width:100%; }
+  .soloActor { display:flex; justify-content:center; width:56%; }
+  .soloActor .avatar { width:220px; height:220px; }
+  .sidePanel { width:44%; background:rgba(9,15,26,.7); border:1px solid #2c3b57; border-radius:12px; padding:12px; }
+  .sidePanel h4 { font-size:12.5px; color:#9cc3ff; letter-spacing:2px; margin-bottom:8px; }
+  .cmtWall { display:flex; flex-direction:column; gap:7px; }
+  .cmt { background:rgba(10,16,28,.72); border:1px solid #2c3b57; border-radius:9px; padding:7px 10px;
+    font-size:12.5px; line-height:1.55; color:#c6d2e8; }
+  .cmt b { color:#9cc3ff; }
+  .cmt.hot { border-color:rgba(250,84,28,.5); background:rgba(250,84,28,.08); }
+  .cmt .who { display:block; font-size:10.5px; color:#7d8ca6; margin-bottom:2px; }
+  .dataBoard { width:92%; background:rgba(9,15,26,.8); border:1px solid rgba(120,145,190,.28);
+    border-radius:16px; padding:20px 24px; }
+  .dbTitle { font-size:12.5px; color:#8fa0bd; letter-spacing:2px; }
+  .dbGrid { display:flex; gap:14px; margin-top:14px; }
+  .dbCard { flex:1; background:rgba(74,108,247,.09); border:1px solid rgba(107,140,255,.28);
+    border-radius:12px; padding:14px; text-align:center; transition:border-color .3s, background .3s; }
+  .dbCard.on { background:rgba(255,210,126,.13); border-color:rgba(255,210,126,.6); }
+  .dbCard b { display:block; font-size:34px; color:#ffd27e; line-height:1.2; letter-spacing:1px; }
+  .dbCard span { font-size:12px; color:#a9b9d4; }
+  .dbNote { font-size:11px; color:#7d8ca6; margin-top:12px; line-height:1.7; }
+  .depBoard { width:92%; background:rgba(9,15,26,.8); border:1px solid rgba(120,145,190,.28);
+    border-radius:16px; padding:20px 24px; }
+  .depRow { display:flex; align-items:stretch; gap:12px; margin-top:14px; }
+  .depItem { flex:1; border-radius:12px; padding:12px 14px; border:1px solid #33456a; background:rgba(74,108,247,.07); }
+  .depItem.bad { border-color:rgba(250,84,28,.45); background:rgba(250,84,28,.08); }
+  .depItem.good { border-color:rgba(82,196,26,.42); background:rgba(82,196,26,.08); }
+  .depItem b { display:block; font-size:30px; color:#ffd27e; line-height:1.2; }
+  .depItem.good b { color:#b7eb8f; }
+  .depItem span { display:block; font-size:12px; color:#a9b9d4; margin-top:2px; }
+  .depItem em { display:block; font-size:11.5px; color:#c6d2e8; font-style:normal; margin-top:6px; line-height:1.6; }
+  .dateCard { text-align:center; }
+  .dateCard .big { font-size:58px; font-weight:800; color:#ffd27e; letter-spacing:4px; }
+  .dateCard .mid { font-size:17px; color:#dce6f5; margin-top:4px; }
+  .dateCard .sml { font-size:12.5px; color:#8fa0bd; margin-top:10px; letter-spacing:1px; }
+  .phoneMock { width:74%; background:#f7f4ec; color:#26324a; border-radius:14px; padding:18px 20px;
+    box-shadow:0 18px 40px rgba(0,0,0,.5); }
+  .phTop { display:flex; align-items:center; justify-content:space-between; font-size:11.5px; color:#7a6a52;
+    border-bottom:1px solid #ddd3be; padding-bottom:8px; }
+  .phPin { display:inline-block; font-size:10.5px; color:#b23a2e; border:1px solid #b23a2e; border-radius:4px; padding:1px 5px; }
+  .phBody { font-size:14.5px; line-height:1.85; margin:12px 0 8px; }
+  .phBody b { color:#1f2937; }
+  .phMeta { font-size:10.5px; color:#8b7a60; }
+  .docCard { width:78%; max-width:700px; background:#f7f4ec; color:#26324a; border-radius:8px;
+    padding:24px 28px 64px; box-shadow:0 18px 40px rgba(0,0,0,.5); position:relative; }
+  .docTag { font-size:11px; color:#7a6a52; letter-spacing:2px; }
+  .docCard h4 { font-size:18px; margin:8px 0 10px; color:#1f2937; }
+  .docCard li { font-size:13.5px; line-height:1.9; margin-left:18px; }
+  .docSeal { position:absolute; right:24px; bottom:20px; border:2px solid #b23a2e; color:#b23a2e;
+    border-radius:50%; width:68px; height:68px; display:flex; align-items:center; justify-content:center;
+    font-size:11px; text-align:center; transform:rotate(-8deg); line-height:1.3; opacity:.9; }
+  .simTag { display:inline-block; font-size:10.5px; color:#8a4b12; border:1px solid #c77f2f;
+    border-radius:4px; padding:1px 6px; margin-left:6px; }
+  .quoteCard { width:82%; background:rgba(9,15,26,.84); border-left:6px solid #ffd27e;
+    border-radius:10px; padding:20px 24px; box-shadow:0 12px 30px rgba(0,0,0,.35); }
+  .quoteCard .qTag { font-size:11.5px; color:#ffd27e; letter-spacing:2px; }
+  .quoteCard .qText { font-size:17.5px; line-height:1.95; color:#f2f5fb; margin:10px 0; }
+  .quoteCard .qMeta { font-size:11.5px; color:#8fa0bd; }
+  .postCard { width:74%; background:#fff; color:#26324a; border-radius:14px; padding:18px 22px;
+    box-shadow:0 18px 40px rgba(0,0,0,.5); }
+  .postHead { display:flex; align-items:center; gap:10px; border-bottom:1px solid #ece7db; padding-bottom:10px; }
+  .postHead img { width:42px; height:42px; border-radius:50%; object-fit:cover; object-position:50% 22%; }
+  .postHead b { font-size:13px; color:#1f2937; } .postHead span { font-size:10.5px; color:#8b7a60; }
+  .postText { font-size:13.5px; line-height:1.85; margin-top:10px; }
+  .postText .label { font-size:10.5px; color:#b23a2e; letter-spacing:1px; }
+  .issuePanel { width:84%; background:rgba(9,15,26,.8); border:1px solid #2c3b57; border-radius:14px; padding:20px 24px; }
+  .issuePanel h4 { font-size:13px; color:#9cc3ff; letter-spacing:2px; margin-bottom:12px; }
+  .chipRow { display:flex; flex-wrap:wrap; gap:8px; }
+  .issueChip { font-size:12px; border-radius:99px; padding:5px 12px; border:1px solid #33456a;
+    background:rgba(74,108,247,.1); color:#c6d2e8; }
+  .issueChip.red { border-color:rgba(250,84,28,.45); background:rgba(250,84,28,.1); color:#ffbf99; }
+  .issueChip.gold { border-color:rgba(255,210,126,.5); background:rgba(255,210,126,.1); color:#ffe4a8; }
+  .listCard { width:80%; background:rgba(9,15,26,.8); border:1px solid #2c3b57; border-radius:14px; padding:20px 24px; }
+  .listCard h4 { font-size:13px; color:#9cc3ff; letter-spacing:2px; margin-bottom:10px; }
+  .listCard li { font-size:13.5px; line-height:1.9; color:#c6d2e8; margin-left:18px; }
+  /* 选择层：底部决策坞，避免遮挡人物 */
+  #choiceOverlay.show { align-items:stretch; background:linear-gradient(180deg, rgba(0,0,0,.74) 0%, rgba(0,0,0,.32) 45%, rgba(0,0,0,.8) 100%); }
+  #choiceOverlay .ovInner { width:92%; max-width:980px; height:100%; padding:48px 0 10px; display:flex;
+    flex-direction:column; justify-content:flex-start; text-align:center; }
+  #choiceOverlay #choicePrompt { background:rgba(9,15,26,.8); border:1px solid rgba(120,145,190,.3);
+    border-radius:10px; padding:10px 16px; font-size:15px; line-height:1.7; margin-bottom:auto; }
+  #choiceOverlay .btnRow { display:flex; flex-direction:row; gap:14px; align-items:stretch; }
+  #choiceOverlay .bigBtn { flex:1; max-width:none; font-size:15px; padding:12px 16px; }
+  #choiceOverlay .keyHint { margin-top:6px; }
+
+  /* 反思层内容可能高于舞台：改为顶端对齐并可滚动，避免被顶部栏截获 */
+  #reflectOverlay.show, #sceneReflectOverlay.show { display:block; overflow-y:auto; padding:22px 0 18px; }
+  #reflectOverlay .reflectCard, #sceneReflectOverlay .reflectCard { margin:0 auto; }
+
+  .boardWrap { width:100%; height:100%; display:flex; flex-direction:column; background:rgba(8,13,24,.76);
+    border:1px solid rgba(120,145,190,.28); border-radius:14px; padding:12px 16px; }
+  .boardHead { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .boardTitle { font-size:15px; color:#9cc3ff; letter-spacing:1px; }
+  .boardSvg { width:100%; flex:1; min-height:0; display:block; }
+  .boardList { display:none; flex:1; flex-direction:column; gap:8px; padding-top:8px; }
+  .blRow { display:flex; gap:8px; font-size:12px; line-height:1.5; color:#c6d2e8; }
+  .blRow b { color:#ffd27e; white-space:nowrap; }
+  .blMetric { margin-top:4px; background:rgba(255,210,126,.1); border:1px solid rgba(255,210,126,.4);
+    border-radius:8px; padding:8px 10px; }
+  .blMetric b { display:block; font-size:22px; color:#ffd27e; }
+  .blMetric span { font-size:11px; color:#a9b9d4; }
+  .blTake { font-size:11.5px; line-height:1.7; color:#c6d2e8; }
+  .blTake b { color:#8fa0bd; }
+  .titleCard { text-align:center; padding:0 8%; }
+  .tcKicker { font-size:12.5px; letter-spacing:4px; color:#ffd27e; }
+  .titleCard h2 { font-size:34px; letter-spacing:2px; margin:14px 0 8px; color:#f2f5fb; }
+  .titleCard p { font-size:15px; color:#a9b9d4; }
+  .tcRule { width:90px; height:3px; background:#ffd27e; margin:20px auto; opacity:.85; }
+  .tcNote { font-size:11.5px; color:#7d8ca6; line-height:1.8; }
+  .closeCard { width:84%; background:rgba(9,15,26,.82); border:1px solid #2c3b57; border-radius:14px; padding:22px 26px; text-align:center; }
+  .closeCard h3 { font-size:19px; color:#ffd27e; margin-bottom:10px; }
+  .closeCard p { font-size:13.5px; line-height:1.9; color:#c6d2e8; }
+  .closeCard .flow { margin:12px 0; font-size:13px; color:#9cc3ff; letter-spacing:1px; }
+  .decisionSetup { width:82%; background:rgba(9,15,26,.82); border:1px solid #2c3b57; border-radius:14px; padding:22px 26px; }
+  .decisionSetup .dsK { font-size:11.5px; color:#ffd27e; letter-spacing:2px; }
+  .decisionSetup h3 { font-size:20px; color:#f2f5fb; margin:8px 0 12px; }
+  .decisionSetup .dsQ { font-size:13px; color:#c6d2e8; line-height:1.8; }
+  .apologyCard { width:76%; background:rgba(9,15,26,.82); border:1px solid #2c3b57; border-radius:14px;
+    padding:18px 22px; display:flex; gap:16px; align-items:center; }
+  .apologyCard .avatar { width:96px; height:96px; border-radius:50%; overflow:hidden; flex:0 0 auto; border:3px solid rgba(255,255,255,.2); }
+  .apologyCard .avatar img { width:100%; height:100%; object-fit:cover; object-position:50% 22%; }
+  .apologyCard h4 { font-size:15px; color:#f2f5fb; margin-bottom:6px; }
+  .apologyCard p { font-size:12px; line-height:1.8; color:#c6d2e8; }
+
+  /* ===== 案例原文按钮与弹窗 ===== */
+  .miniBtn.ctBtn { border-color:rgba(255,210,126,.6); color:var(--accent);
+    background:rgba(255,210,126,.14); box-shadow:0 0 12px rgba(255,210,126,.28); font-weight:600; }
+  .miniBtn.ctBtn:hover { background:rgba(255,210,126,.24); }
+  #caseTextWin { position:fixed; z-index:300; left:50%; top:6vh; transform:translateX(-50%);
+    width:min(720px,86vw); height:74vh; min-width:300px; min-height:220px;
+    background:#f8f3e7; border:2px solid #b08a52; border-radius:12px;
+    box-shadow:0 22px 70px rgba(20,14,4,.55); display:none; flex-direction:column; overflow:hidden; }
+  #caseTextWin.open { display:flex; }
+  #caseTextWin.full { left:0 !important; top:0 !important; transform:none !important;
+    width:100vw !important; height:100vh !important; border-radius:0; max-width:none; }
+  .ctHead { display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:10px 14px; background:#3a2d1d; border-bottom:2px solid #b08a52;
+    cursor:move; user-select:none; touch-action:none; flex:0 0 auto; }
+  .ctTitle { font-size:13.5px; color:#ffe9c4; letter-spacing:1px; white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis; }
+  .ctBtns { display:flex; gap:6px; flex:0 0 auto; }
+  .ctBtns button { width:32px; height:27px; border-radius:6px; border:1px solid #c9a35e;
+    background:rgba(255,255,255,.08); color:#ffe9c4; cursor:pointer; font-size:13px; line-height:1; }
+  .ctBtns button:hover { background:#5a4728; }
+  .ctBody { flex:1 1 auto; overflow-y:auto; padding:18px 24px; overscroll-behavior:contain;
+    background:#f8f3e7; scrollbar-color:#b3985f #efe6d0; }
+  .ctBody::-webkit-scrollbar { width:10px; }
+  .ctBody::-webkit-scrollbar-track { background:#efe6d0; }
+  .ctBody::-webkit-scrollbar-thumb { background:#b3985f; border-radius:5px; }
+  .ctBody h3 { color:#1f3a5f; font-size:16.5px; margin:0 0 12px; line-height:1.6; }
+  .ctBody h4 { color:#8a4b2a; font-size:14px; margin:18px 0 8px;
+    border-left:3px solid #b08a52; padding-left:9px; }
+  .ctBody p { font-size:13.5px; line-height:2.05; color:#2b2b2b; margin:0 0 10px; }
+  .ctBody .ctNote { font-size:11.5px; color:#6b5f4c; line-height:1.85;
+    border-top:1px dashed #c9b98f; margin-top:18px; padding-top:12px; }
+  .ctResize { position:absolute; right:0; bottom:0; width:24px; height:24px; cursor:nwse-resize;
+    touch-action:none; z-index:2;
+    background:linear-gradient(135deg, transparent 44%, #b08a52 48%, transparent 52%, transparent 68%, #c9ad78 72%, transparent 76%); }
+  #caseTextWin.full .ctResize { display:none; }
+  @media (max-width:760px){
+    #caseTextWin { width:94vw; height:82vh; }
+    .ctBody { padding:12px 14px; } .ctBody p { font-size:12.5px; line-height:1.9; }
+    .ctTitle { font-size:11px; }
+  }
+
+  @media (max-width:760px){
+    #stageWrap { aspect-ratio:4/5; }
+    #choiceOverlay .btnRow { flex-direction:column; gap:8px; }
+    #choiceOverlay #choicePrompt { font-size:11.5px; padding:8px 10px; }
+    #choiceOverlay .bigBtn { font-size:11.5px; padding:8px 10px; }
+    #choiceOverlay .ovInner { width:94%; padding-top:34px; }
+    .boardSvg { display:none; } .boardList { display:flex; padding-bottom:48px; }
+    .dbCard b { font-size:20px; } .dbCard span { font-size:9.5px; }
+    .dbGrid { gap:6px; } .dataBoard { padding:10px 10px; }
+    .depItem b { font-size:18px; } .depItem { padding:6px; } .depItem span, .depItem em { font-size:9.5px; }
+    .phoneMock { width:92%; padding:12px 14px; } .phBody { font-size:12px; }
+    .docCard { width:94%; padding:14px 14px 66px; } .docCard h4 { font-size:13px; } .docCard li { font-size:10.5px; line-height:1.7; }
+    .docSeal { width:48px; height:48px; font-size:8px; right:10px; bottom:10px; }
+    .quoteCard { width:94%; padding:12px 14px; } .quoteCard .qText { font-size:12.5px; line-height:1.8; }
+    .quoteCard .qTag, .quoteCard .qMeta { font-size:9.5px; }
+    .postCard { width:92%; padding:12px 14px; } .postText { font-size:11px; }
+    .issuePanel, .listCard, .decisionSetup, .closeCard { width:94%; padding:12px 14px; }
+    .issuePanel h4, .listCard h4 { font-size:10.5px; } .issuePanel li, .listCard li { font-size:10px; }
+    .decisionSetup h3 { font-size:14px; } .decisionSetup .dsQ { font-size:10.5px; }
+    .apologyCard { width:94%; padding:10px; gap:10px; } .apologyCard .avatar { width:60px; height:60px; }
+    .apologyCard h4 { font-size:12px; } .apologyCard p { font-size:10px; }
+
+    .titleCard h2 { font-size:22px; } .titleCard p { font-size:11px; }
+    .dateCard .big { font-size:38px; } .dateCard .mid { font-size:12px; }
+    .soloActor .avatar { width:120px; height:120px; } .soloActor { width:100%; }
+    .sidePanel { display:none; } .soloLiveWrap { justify-content:center; }
+    .roomTop { font-size:9.5px; } .liveBadge { font-size:9px; }
+    .duoRow { gap:16px; }
+    .closeCard p { font-size:10px; }
+  }
+
+  @media (max-width:760px){
+    .startGrid { grid-template-columns:1fr; } .stopWatch { width:140px; height:140px; }
+    .stage { padding:18px 12px 88px; } .actor .avatar { width:64px; height:64px; border-width:2px; }
+    .actor .namePlate b { font-size:11px; } .actor .namePlate span { font-size:9px; }
+    #captionBar { font-size:13.5px; bottom:64px; } .extraFloat { display:none; }
+    .soloOffice .actor .avatar { width:120px; height:120px; }
+  @media (max-width:760px){
+    #captionBar { left:12px; right:12px; transform:none; max-width:none; width:auto; padding:8px 12px;
+      line-height:1.6; font-size:13px; bottom:60px; }
+    #ctrlBtn { width:40px; height:40px; right:8px; bottom:8px; font-size:15px; }
+    .actor .avatar { width:58px; height:58px; }
+    .actor .namePlate { margin-top:5px; padding:2px 9px; }
+    #choiceOverlay .bigBtn { padding:7px 10px; font-size:11px; }
+  }
+  }
+  /* ===== 案例自定义：窄屏顶部按钮换行，避免横向溢出 ===== */
+  @media (max-width:760px){
+    .playerTop { flex-wrap:wrap; gap:6px; padding-bottom:6px; }
+    .topBtns { order:1; width:100%; justify-content:flex-end; gap:5px; }
+    .pathChips { order:2; width:100%; gap:5px; }
+    .miniBtn { padding:5px 8px; font-size:11px; }
+    .chip { font-size:10.5px; padding:3px 8px; }
+  }
+</style>
+</head>
+<body>
+<div id="startScreen">
+  <div class="authorbar" id="authorbar"></div>
+  <div class="caseTitle"><h1 id="caseTitle">案例标题</h1><div class="sub" id="caseSub"></div></div>
+  <div class="startGrid">
+    <div class="introCol"><h3>案例背景</h3><div id="caseBg"></div></div>
+    <div class="introCol"><h3>你的角色与学习目标</h3><div id="caseRole"></div>
+      <div class="kv" id="kpChips"></div>
+      <ul id="opList" style="margin-top:10px;"></ul>
+    </div>
+    <div class="startPanel">
+      <div class="panelTitle">阅 读 计 时</div>
+      <div class="stopWatch" id="stopWatch">
+        <svg viewBox="0 0 160 160" role="img" aria-label="倒计时">
+          <circle cx="80" cy="80" r="72" class="dialRing"/>
+          <circle cx="80" cy="80" r="72" class="dialProg" id="dialProg"/>
+          <g id="swTicks"></g>
+          <line id="needle" class="needle" x1="80" y1="80" x2="80" y2="26"/>
+          <circle cx="80" cy="80" r="5" class="hub"/>
+          <text x="80" y="100" class="swNum" id="swNum">30</text>
+          <text x="80" y="118" class="swUnit">秒后可开始</text>
+        </svg>
+      </div>
+      <button id="startBtn" disabled>开始案例</button>
+      <div class="countdownHint" id="countdownHint">倒计时结束后按钮点亮</div>
+    </div>
+  </div>
+  <div class="factsStrip" id="factsStrip"></div>
+</div>
+
+<div id="playerScreen">
+  <div class="playerTop">
+    <div class="pathChips" id="pathChips"></div>
+    <div class="topBtns">
+      <button class="miniBtn ctBtn" id="caseTextBtn" title="预览案例原文（可拖动、缩放、全屏）">📄 案例原文</button>
+      <button class="miniBtn" id="muteBtn" title="开关旁白">🔊 旁白</button>
+      <button class="miniBtn" id="jumpReflect">反思与对比</button>
+      <button class="miniBtn" id="restartBtn">重新开始</button>
+    </div>
+  </div>
+  <div id="stageWrap">
+    <div id="bgLayer"><img id="bgImg" alt="" src=""><div id="bgSvgBox"></div></div>
+    <div class="bgShade"></div>
+    <div id="vignette"></div>
+    <span class="stageBadge" id="stageBadge"></span>
+    <div class="stage" id="stage"></div>
+    <div id="captionBar"><span id="capText"></span><span class="cursor"></span></div>
+    <button id="ctrlBtn" title="暂停/继续">⏸</button>
+
+    <div class="overlay" id="choiceOverlay"><div class="ovInner">
+      <div class="ovText" id="choicePrompt"></div><div class="btnRow" id="choiceBtns"></div>
+      <div class="keyHint">两条决策当时都说得通 · 没有预设的正确答案</div>
+    </div></div>
+
+    <div class="overlay" id="reviewOverlay"><div class="ovInner">
+      <div class="reviewCard" id="reviewBody"></div><div class="ovFooter" id="reviewBtns"></div>
+    </div></div>
+
+    <!-- 场景反思（单选，提交后给参考答案与解析） -->
+    <div class="overlay" id="sceneReflectOverlay"><div class="reflectCard">
+      <h3>场景反思</h3>
+      <div class="q" id="srQ"></div><div id="srOpts"></div>
+      <button class="bigBtn" id="srSubmit" style="max-width:240px;margin:8px auto 0;">提交答案</button>
+      <div class="feedback" id="srFeedback"></div>
+      <div class="ovFooter" id="srNextWrap" style="display:none;">
+        <button class="bigBtn" id="srNext">进入下一场景</button>
+      </div>
+    </div></div>
+
+    <div class="overlay" id="reflectOverlay"><div class="reflectCard">
+      <h3>反思</h3>
+      <div class="q" id="refQ"></div><div id="refOpts"></div>
+      <button class="bigBtn" id="refSubmit" style="max-width:240px;margin:8px auto 0;">提交答案</button>
+      <div class="feedback" id="refFeedback"></div>
+      <div class="q" id="refOpenQ"></div>
+      <textarea id="refOpen" placeholder="可写几句，也可留空"></textarea>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap;">
+        <button class="bigBtn neutral" id="refBack" style="max-width:280px;">回到选择，再看一条路径</button>
+        <button class="bigBtn" id="refToCmp" style="max-width:280px;">查看路径对比</button>
+      </div>
+    </div></div>
+
+    <div class="overlay" id="cmpOverlay"><div class="ovInner">
+      <div class="reviewCard"><h3>路径对比</h3><div class="cmpNote" id="cmpVisit"></div>
+        <div id="cmpBody"></div></div>
+      <div class="ovFooter">
+        <button class="bigBtn neutral" id="cmpBackChoice">回到选择，再体验一条路径</button>
+        <button class="bigBtn warn" id="cmpRestart">重新开始整个案例</button>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+  <div id="caseTextWin" role="dialog" aria-label="案例原文预览">
+    <div class="ctHead" id="ctHead">
+      <span class="ctTitle" id="ctTitle">案例原文</span>
+      <span class="ctBtns">
+        <button id="ctFull" title="全屏 / 还原">⛶</button>
+        <button id="ctClose" title="关闭">✕</button>
+      </span>
+    </div>
+    <div class="ctBody" id="ctBody"></div>
+    <div class="ctResize" id="ctResize" title="拖动调整大小"></div>
+  </div>
+
+  <audio id="narration" preload="auto"></audio>
+  <script src="captions.js" onerror="void 0"></script>
+  <script src="case-text.js" onerror="void 0"></script>
+<script src="case-data.js"></script>
+<script>
+/* ================= 通用引擎（interactive-case-builder）================= */
+const QS = new URLSearchParams(location.search);
+const FAST = QS.get('fast') === '1';
+const D = window.CASE_DATA;
+const TYPE_MS = FAST ? 4 : 55;
+const HOLD_MS = FAST ? 260 : 1650;
+const COUNT_SEC = QS.get('cd') ? parseInt(QS.get('cd'), 10) || 30 : (FAST ? 2 : (D.meta.countdownSec || 30));
+const CAPTIONS = window.CAPTIONS || {};
+const AUDIO_DUR = window.AUDIO_DUR || {};
+const NAMES = D.meta.names || {};
+const SCALE = D.meta.cameraScale || 1.8;
+const $ = id => document.getElementById(id);
+const stage = $('stage'), capBar = $('captionBar'), capText = $('capText');
+const audioEl = $('narration'), bgLayer = $('bgLayer'), bgImg = $('bgImg'), bgSvgBox = $('bgSvgBox');
+
+/* ---------- 开始页 ---------- */
+document.title = D.meta.title || '互动决策案例';
+$('caseTitle').textContent = D.meta.title || '';
+$('caseSub').textContent = D.meta.subtitle || '';
+$('authorbar').innerHTML = D.meta.authorHtml || '';
+$('caseBg').innerHTML = D.meta.bgText || '';
+$('caseRole').innerHTML = D.meta.roleText || '';
+$('factsStrip').innerHTML = D.meta.facts || '';
+$('kpChips').innerHTML = (D.meta.kps || []).map(k => '<span>' + k + '</span>').join('');
+$('opList').innerHTML = (D.meta.tips || []).map(t => '<li>' + t + '</li>').join('');
+
+/* 秒表 */
+const needleEl = $('needle'), swNumEl = $('swNum'), dialProgEl = $('dialProg'), swBox = $('stopWatch');
+const SW_ARC = 2 * Math.PI * 72;
+(function ticks(){
+  const g = $('swTicks');
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI / 6;
+    const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    ln.setAttribute('x1', (80 + 58 * Math.sin(a)).toFixed(1));
+    ln.setAttribute('y1', (80 - 58 * Math.cos(a)).toFixed(1));
+    ln.setAttribute('x2', (80 + 67 * Math.sin(a)).toFixed(1));
+    ln.setAttribute('y2', (80 - 67 * Math.cos(a)).toFixed(1));
+    ln.setAttribute('class', 'tick' + (i % 3 === 0 ? ' major' : ''));
+    g.appendChild(ln);
+  }
+})();
+function swRender(n){
+  n = Math.max(0, n);
+  const frac = COUNT_SEC ? Math.min(1, n / COUNT_SEC) : 0;
+  if (needleEl) needleEl.style.transform = 'rotate(' + ((1 - frac) * 360).toFixed(1) + 'deg)';
+  if (dialProgEl) { dialProgEl.style.strokeDasharray = SW_ARC; dialProgEl.style.strokeDashoffset = (SW_ARC * frac).toFixed(1); }
+  if (swNumEl) swNumEl.textContent = n;
+}
+let cdLeft = COUNT_SEC; swRender(cdLeft);
+const cdTimer = setInterval(() => {
+  cdLeft--; swRender(cdLeft);
+  if (cdLeft <= 0) {
+    clearInterval(cdTimer);
+    $('startBtn').disabled = false;
+    $('countdownHint').innerHTML = '已就绪，点击「开始案例」';
+    swBox.classList.add('ready');
+  }
+}, 1000);
+
+/* ---------- 播放状态 ---------- */
+let playGen = 0, pausedFlag = false;
+let timers = { type: null, hold: null, holdElapsed: 0 }, safetyTimer = null, pendingAdvance = null;
+const narr = { on: !FAST };
+const state = { visited: {}, visitedScene: {}, current: null, bg: null };
+
+/* 场景链：D.scenes=[{id,name,intro,options,prompt}]；没有则回退单决策点（D.intro + D.options） */
+const SCENES = D.scenes || null;
+let sceneIdx = 0;
+function curScene(){
+  if (SCENES) return SCENES[sceneIdx];
+  return { id: 'single', name: '', intro: D.intro || [], options: D.options || [], prompt: D.meta.choicePrompt };
+}
+
+function setBg(kind){
+  if (!kind || kind === state.bg) return;
+  state.bg = kind;
+  bgLayer.classList.add('fade');
+  setTimeout(() => {
+    const svg = (D.meta.bgSvg || {})[kind];
+    if (svg) { bgImg.style.display = 'none'; bgSvgBox.style.display = 'block'; bgSvgBox.innerHTML = svg; }
+    else {
+      bgSvgBox.style.display = 'none'; bgImg.style.display = 'block';
+      bgImg.src = (D.meta.bg || {})[kind] || '';
+    }
+    bgLayer.classList.remove('fade');
+  }, 300);
+}
+
+function stopNarration(){
+  if (safetyTimer) { clearTimeout(safetyTimer); safetyTimer = null; }
+  pendingAdvance = null;
+  try { audioEl.pause(); } catch(e){}
+  audioEl.onended = null; audioEl.onerror = null;
+  audioEl.removeAttribute('src');
+  try { audioEl.load(); } catch(e){}
+}
+
+function focusCamera(id){
+  const cam = stage.querySelector('.camLayer'), el = stage.querySelector('.actor.' + id);
+  if (!cam || !el) return;
+  const sr = stage.getBoundingClientRect(), cr = cam.getBoundingClientRect(), ar = el.getBoundingClientRect();
+  if (!cr.width || !ar.width) return;
+  const ox = cr.left + cr.width / 2, oy = cr.top + cr.height / 2;
+  const ax = ar.left + ar.width / 2, ay = ar.top + ar.height / 2;
+  const tx = sr.left + sr.width / 2, ty = sr.top + sr.height * 0.47;
+  const dx = tx - ox - SCALE * (ax - ox), dy = ty - oy - SCALE * (ay - oy);
+  cam.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + SCALE + ')';
+}
+
+function clearTimers(){
+  if (timers.type) { clearInterval(timers.type); timers.type = null; }
+  if (timers.hold) { clearInterval(timers.hold); timers.hold = null; }
+}
+
+let shotSeq = 0;
+function playSequence(shots, onDone, badge){
+  const gen = ++playGen;
+  pausedFlag = false; $('ctrlBtn').textContent = '⏸'; $('ctrlBtn').style.display = 'block';
+  hideAllOverlays(); stopNarration();
+  if (badge) { $('stageBadge').textContent = badge; $('stageBadge').classList.add('show'); }
+  else $('stageBadge').classList.remove('show');
+  let i = 0;
+
+  function next(){
+    clearTimers(); i++;
+    if (i < shots.length) showShot();
+    else { capBar.classList.remove('show'); stopNarration(); onDone(gen); }
+  }
+
+  function showShot(){
+    if (gen !== playGen) { clearTimers(); return; }
+    clearTimers(); stopNarration();
+    const s = shots[i];
+    setBg(s.bg);
+    stage.classList.add('fade');
+    setTimeout(() => {
+      if (gen !== playGen) return;
+      stage.innerHTML = s.stage();
+      stage.classList.remove('fade');
+
+      const cap = CAPTIONS[s.id] || s.cap || '';
+      const dur = AUDIO_DUR[s.id] || 0;
+      const focusId = s.focus || null;
+      let pushed = false;
+      const token = ++shotSeq;
+
+      capBar.classList.add('show'); capText.textContent = '';
+      let audioActive = false;
+      if (narr.on && !FAST && s.id && dur) {
+        audioEl.src = 'audio/' + s.id + '.mp3';
+        audioActive = true;
+        if (!pausedFlag) {
+          const pr = audioEl.play();
+          if (pr && pr.catch) pr.catch(() => { audioActive = false; });
+        }
+      }
+      if (focusId) {
+        const fb = FAST ? 300 : Math.max(1200, dur * 1000 * 0.55);
+        setTimeout(() => {
+          if (gen === playGen && token === shotSeq && !pushed) { pushed = true; focusCamera(focusId); }
+        }, fb);
+      }
+
+      let k = 0;
+      const ms = (audioActive && dur) ? Math.max(30, Math.round(dur * 1000 / Math.max(cap.length, 1) * 0.92)) : TYPE_MS;
+      timers.type = setInterval(() => {
+        if (gen !== playGen) { clearTimers(); return; }
+        if (pausedFlag) return;
+        k++;
+        capText.textContent = cap.slice(0, k);
+        if (focusId && !pushed && cap.slice(0, k).indexOf(NAMES[focusId] || '') >= 0) {
+          pushed = true; focusCamera(focusId);
+        }
+        for (const id in NAMES) {
+          if (id !== focusId && cap.slice(0, k).indexOf(NAMES[id]) >= 0) {
+            const ae = stage.querySelector('.actor.' + id);
+            if (ae) ae.classList.add('mention');
+          }
+        }
+        if (k >= cap.length) {
+          clearInterval(timers.type); timers.type = null;
+          if (narr.on && audioEl.getAttribute('src') && gen === playGen) {
+            const remain = Math.max(0, dur * 1000 - (audioEl.currentTime || 0) * 1000);
+            pendingAdvance = next;
+            safetyTimer = setTimeout(() => { safetyTimer = null; pendingAdvance = null; if (!pausedFlag && gen === playGen) next(); }, remain + 3500);
+            audioEl.onended = () => {
+              if (pausedFlag) return;
+              if (gen !== playGen) return;
+              if (safetyTimer) { clearTimeout(safetyTimer); safetyTimer = null; }
+              pendingAdvance = null;
+              setTimeout(() => { if (gen === playGen) next(); }, 350);
+            };
+          } else {
+            timers.holdElapsed = 0;
+            timers.hold = setInterval(() => {
+              if (gen !== playGen) { clearTimers(); return; }
+              if (pausedFlag) return;
+              timers.holdElapsed += 60;
+              if (timers.holdElapsed >= HOLD_MS) { clearTimers(); next(); }
+            }, 60);
+          }
+        }
+      }, ms);
+    }, 420);
+  }
+  showShot();
+}
+
+/* 暂停/继续 */
+$('ctrlBtn').addEventListener('click', () => {
+  pausedFlag = !pausedFlag;
+  $('ctrlBtn').textContent = pausedFlag ? '▶' : '⏸';
+  if (pausedFlag) { if (audioEl.getAttribute('src')) try { audioEl.pause(); } catch(e){} }
+  else if (narr.on && audioEl.getAttribute('src')) {
+    if (audioEl.ended) {
+      if (pendingAdvance) { const f = pendingAdvance; pendingAdvance = null; setTimeout(f, 60); }
+    } else { const pr = audioEl.play(); if (pr && pr.catch) pr.catch(() => {}); }
+  }
+});
+
+/* 旁白开关 */
+$('muteBtn').addEventListener('click', () => {
+  narr.on = !narr.on;
+  $('muteBtn').textContent = narr.on ? '🔊 旁白' : '🔇 旁白关';
+  $('muteBtn').classList.toggle('off', !narr.on);
+  if (!narr.on) {
+    stopNarration();
+    if (pendingAdvance) { const f = pendingAdvance; pendingAdvance = null; setTimeout(f, 400); }
+  }
+});
+
+/* 选择 */
+let choiceTyper = null;
+function showChoice(){
+  stopNarration();
+  $('ctrlBtn').style.display = 'none';
+  $('choiceOverlay').classList.add('show');
+  const btns = $('choiceBtns'); btns.innerHTML = '';
+  const el = $('choicePrompt');
+  const text = curScene().prompt || D.meta.choicePrompt || '接下来会怎么做？';
+  el.textContent = '';
+  let k = 0;
+  if (choiceTyper) clearInterval(choiceTyper);
+  choiceTyper = setInterval(() => {
+    if (pausedFlag) return;
+    k++; el.textContent = text.slice(0, k);
+    if (k >= text.length) {
+      clearInterval(choiceTyper);
+      curScene().options.forEach((o, oi) => {
+        const b = document.createElement('button');
+        b.className = 'bigBtn';
+        const idxName = o.uiName || ('决策' + '一二三四五'[oi]);
+        b.innerHTML = '<b style="font-size:17px;">' + idxName + '</b><br>' + o.label;
+        b.addEventListener('click', () => chooseOption(o.key));
+        btns.appendChild(b);
+      });
+    }
+  }, FAST ? 6 : 55);
+}
+
+function renderChips(){
+  if (SCENES) {
+    $('pathChips').innerHTML = SCENES.map(function(sc, i){
+      var v = state.visitedScene[sc.id];
+      var cls = (i === sceneIdx ? 'now' : '') + (v ? ' done' : '');
+      return '<span class="chip ' + cls + '">' + (sc.name || ('场景' + (i + 1))) + (v ? ' ✓' : '') + '</span>';
+    }).join('');
+    return;
+  }
+  $('pathChips').innerHTML = (D.options || []).map((o, oi) =>
+    '<span class="chip ' + (state.visited[o.key] ? 'done' : '') + ' ' + (state.current === o.key ? 'now' : '') + '">' +
+    (o.uiName || ('决策' + '一二三四五'[oi])) + (state.visited[o.key] ? ' ✓' : '') + '</span>').join('');
+}
+
+function chooseOption(key){
+  stopNarration();
+  state.current = key; renderChips();
+  const o = curScene().options.find(x => x.key === key);
+  playSequence(o.shots, () => showReview(o), o.badge || '后果回放');
+}
+
+function nextScene(){
+  if (!SCENES || sceneIdx >= SCENES.length - 1) { showReflect(); return; }
+  sceneIdx++;
+  state.current = null;
+  renderChips();
+  const sc = SCENES[sceneIdx];
+  playSequence(sc.intro, showChoice, sc.name || ('场景' + (sceneIdx + 1)));
+}
+
+function showReview(o){
+  stopNarration();
+  state.visited[o.key] = true;
+  state.visitedScene[curScene().id] = true;
+  renderChips();
+  const r = o.review || {};
+  $('reviewBody').innerHTML =
+    '<h3>' + (r.head || '决策回看') + '</h3>' +
+    '<span class="tagBadge ' + (r.tag || 'sim') + '">' + (r.tagText || '结局为合理推演') + '</span>' +
+    '<div class="reviewP">' + (r.gist || '') + '</div>' +
+    (r.gains ? '<div class="reviewP"><span class="lbl">潜在收益：</span>' + r.gains + '</div>' : '') +
+    (r.costs ? '<div class="reviewP"><span class="lbl">主要代价：</span>' + r.costs + '</div>' : '');
+  const btns = $('reviewBtns'); btns.innerHTML = '';
+  curScene().options.filter(x => x.key !== o.key).forEach(o2 => {
+    const b = document.createElement('button');
+    b.className = 'bigBtn neutral';
+    b.innerHTML = '看看另一条决策' + (state.visited[o2.key] ? '（再回看）' : '') + '：' + o2.label.slice(0, 24) + '…';
+    b.addEventListener('click', () => chooseOption(o2.key));
+    btns.appendChild(b);
+  });
+  const rb = document.createElement('button');
+  rb.className = 'bigBtn';
+  const sr = curScene().reflect;
+  if (sr) {
+    rb.textContent = '场景反思：作答后再继续';
+    rb.addEventListener('click', showSceneReflect);
+  } else if (SCENES && sceneIdx < SCENES.length - 1) {
+    rb.innerHTML = '进入下一场景：' + (SCENES[sceneIdx + 1].name || ('场景' + (sceneIdx + 2)));
+    rb.addEventListener('click', nextScene);
+  } else {
+    rb.textContent = '进入反思与路径对比';
+    rb.addEventListener('click', showReflect);
+  }
+  btns.appendChild(rb);
+  $('reviewOverlay').classList.add('show');
+}
+
+/* 场景反思：单选，提交后给出参考答案与解析 */
+function showSceneReflect(){
+  stopNarration(); hideAllOverlays();
+  const sr = curScene().reflect;
+  $('srQ').textContent = sr.question || '场景反思';
+  $('srOpts').innerHTML = (sr.options || []).map((t, i) =>
+    '<label class="opt" data-i="' + i + '"><input type="radio" name="srOpt" value="' + i + '"><span>' + t + '</span></label>').join('');
+  const fb = $('srFeedback'); fb.className = 'feedback'; fb.innerHTML = '';
+  $('srNextWrap').style.display = 'none';
+  $('srSubmit').disabled = false;
+  $('srSubmit').style.opacity = '1';
+  const last = !SCENES || sceneIdx >= SCENES.length - 1;
+  $('srNext').textContent = last ? '进入反思与路径对比' : '进入下一场景：' + ((SCENES[sceneIdx + 1].name) || ('场景' + (sceneIdx + 2)));
+  $('sceneReflectOverlay').classList.add('show');
+}
+$('srSubmit').addEventListener('click', () => {
+  const sr = curScene().reflect;
+  const picked = document.querySelector('#srOpts input[name="srOpt"]:checked');
+  const fb = $('srFeedback');
+  if (!picked) { fb.className = 'feedback no'; fb.innerHTML = '请先选择一个答案。'; return; }
+  const ans = sr.answer;
+  const correct = Number(picked.value) === ans;
+  document.querySelectorAll('#srOpts .opt').forEach(lb => {
+    const i = Number(lb.dataset.i);
+    if (i === ans) lb.classList.add('correct');
+    else if (i === Number(picked.value)) lb.classList.add('wrong');
+    lb.querySelector('input').disabled = true;
+  });
+  fb.className = 'feedback ' + (correct ? 'ok' : 'no');
+  fb.innerHTML = (correct ? '✓ 回答正确。<br>' : '✗ 你的选择不正确。<br>') +
+    '<b>参考答案：' + (sr.options || [])[ans] + '</b><br>' + (sr.explain || '');
+  $('srSubmit').disabled = true;
+  $('srSubmit').style.opacity = '.5';
+  $('srNextWrap').style.display = 'block';
+});
+
+/* 反思 */
+const R = D.reflect || { options: [], correct: [] };
+const refSel = new Set();
+function buildReflect(){
+  refSel.clear();
+  $('refQ').textContent = R.question || '反思';
+  $('refOpenQ').textContent = R.openQuestion || '开放讨论（可留空）';
+  $('refOpts').innerHTML = R.options.map((t, i) =>
+    '<label class="opt" data-i="' + i + '"><input type="checkbox" value="' + i + '"><span>' + t + '</span></label>').join('');
+  document.querySelectorAll('#refOpts .opt').forEach(lb => {
+    const cb = lb.querySelector('input');
+    cb.addEventListener('change', e => {
+      if (e.target.checked) refSel.add(+e.target.value); else refSel.delete(+e.target.value);
+    });
+  });
+}
+function showReflect(){
+  stopNarration(); hideAllOverlays();
+  if (!$('refOpts').dataset.built) { buildReflect(); $('refOpts').dataset.built = '1'; }
+  $('reflectOverlay').classList.add('show');
+}
+$('refSubmit').addEventListener('click', () => {
+  const ok = (R.correct || []).length === refSel.size && (R.correct || []).every(i => refSel.has(i));
+  const fb = $('refFeedback');
+  fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = ok ? (R.explainOK || '✓') : (R.explainNO || '✗');
+  document.querySelectorAll('#refOpts .opt').forEach(lb => {
+    const i = +lb.dataset.i;
+    if ((R.correct || []).includes(i)) lb.classList.add('correct');
+    else if (refSel.has(i)) lb.classList.add('wrong');
+  });
+});
+$('refBack').addEventListener('click', () => { hideAllOverlays(); showChoice(); });
+$('refToCmp').addEventListener('click', () => {
+  const seen = SCENES ? SCENES.filter(x => state.visitedScene[x.id]).length
+                     : (D.options || []).filter(x => state.visited[x.key]).length;
+  $('cmpVisit').textContent = SCENES
+    ? '已完成 ' + seen + ' / ' + SCENES.length + ' 个场景。'
+    : '已体验 ' + seen + ' / ' + (D.options || []).length + ' 条路径。';
+  $('cmpBody').innerHTML = D.cmpHtml || '';
+  hideAllOverlays(); $('cmpOverlay').classList.add('show');
+});
+
+$('cmpBackChoice').addEventListener('click', () => { hideAllOverlays(); showChoice(); });
+$('cmpRestart').addEventListener('click', restart);
+$('restartBtn').addEventListener('click', restart);
+$('jumpReflect').addEventListener('click', showReflect);
+$('srNext').addEventListener('click', () => {
+  hideAllOverlays();
+  if (!SCENES || sceneIdx >= SCENES.length - 1) showReflect();
+  else nextScene();
+});
+
+function restart(){ playGen++; clearTimers(); stopNarration(); location.reload(); }
+function hideAllOverlays(){ ['choiceOverlay','reviewOverlay','sceneReflectOverlay','reflectOverlay','cmpOverlay'].forEach(id => $(id).classList.remove('show')); }
+
+/* 开始 */
+$('startBtn').addEventListener('click', () => {
+  $('startScreen').style.display = 'none';
+  $('playerScreen').style.display = 'block';
+  renderChips();
+  if (D.opening) {
+    playSequence(D.opening, () => {
+      if (SCENES) playSequence(SCENES[0].intro, showChoice, SCENES[0].name || '场景1');
+      else playSequence(D.intro || [], showChoice, null);
+    }, '案例背景');
+  } else if (SCENES) {
+    const sc = SCENES[0];
+    playSequence(sc.intro, showChoice, sc.name || '场景1');
+  } else {
+    playSequence(D.intro, showChoice, null);
+  }
+});
+
+/* ===== 案例原文弹窗：拖动 / 缩放 / 全屏 / 关闭 ===== */
+(function caseTextWinInit(){
+  const win = $('caseTextWin'), head = $('ctHead'), rz = $('ctResize'), body = $('ctBody');
+  let built = false, pausedByModal = false, savedRect = null;
+
+  function build(){
+    const T = window.CASE_TEXT;
+    if (built) return;
+    built = true;
+    if (!T || !T.sections) {
+      $('ctTitle').textContent = '案例原文 · 未提供';
+      body.innerHTML = '<p style="color:#6b5f4c;">未找到案例原文数据文件 case-text.js：可复制同目录 case-text.example.js 为 case-text.js 后按案例填写；不需要原文弹窗时可不提供，按钮会显示本提示。</p>';
+      return;
+    }
+    $('ctTitle').textContent = '案例原文 · ' + (T.title || '案例');
+    let h = '<h3>' + (T.title || '') + '</h3>';
+    (T.sections || []).forEach(function(sec){
+      if (sec.h) h += '<h4>' + sec.h + '</h4>';
+      h += (sec.ps || []).map(function(p){ return '<p>' + p + '</p>'; }).join('');
+    });
+    if (T.footer) h += '<div class="ctNote">' + T.footer + '</div>';
+    body.innerHTML = h;
+  }
+
+  function openWin(){
+    build();
+    if (window.matchMedia && matchMedia('(max-width:760px)').matches) win.classList.add('full');
+    win.classList.add('open');
+    /* 打开原文时暂停旁白播放，关闭后恢复（仅当因弹窗暂停过） */
+    if (!pausedFlag && audioEl.getAttribute('src')) { pausedByModal = true; $('ctrlBtn').click(); }
+  }
+  function closeWin(){
+    win.classList.remove('open');
+    if (pausedByModal) { pausedByModal = false; if (pausedFlag) $('ctrlBtn').click(); }
+  }
+
+  $('caseTextBtn').addEventListener('click', openWin);
+  $('ctClose').addEventListener('click', closeWin);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && win.classList.contains('open')) closeWin();
+  });
+
+  /* 视口变化时确保窗口仍在可视范围内；手机宽度直接全屏 */
+  window.addEventListener('resize', function(){
+    if (!win.classList.contains('open') || win.classList.contains('full')) return;
+    if (window.innerWidth <= 760) { win.classList.add('full'); return; }
+    const r = win.getBoundingClientRect();
+    const w = Math.min(r.width, window.innerWidth - 16);
+    const h = Math.min(r.height, window.innerHeight - 16);
+    win.style.transform = 'none';
+    win.style.width = w + 'px'; win.style.height = h + 'px';
+    win.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + 'px';
+    win.style.top = Math.max(8, Math.min(r.top, window.innerHeight - h - 8)) + 'px';
+  });
+
+  /* 全屏 / 还原 */
+  $('ctFull').addEventListener('click', function(){
+    if (win.classList.contains('full')) {
+      win.classList.remove('full');
+      if (savedRect) {
+        win.style.left = savedRect.left; win.style.top = savedRect.top;
+        win.style.width = savedRect.width; win.style.height = savedRect.height;
+      }
+    } else {
+      const r = win.getBoundingClientRect();
+      savedRect = { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' };
+      win.classList.add('full');
+    }
+  });
+
+  /* 标题栏拖动 */
+  head.addEventListener('pointerdown', function(e){
+    if (e.target.closest('button') || win.classList.contains('full')) return;
+    const r = win.getBoundingClientRect();
+    win.style.transform = 'none';
+    win.style.left = r.left + 'px'; win.style.top = r.top + 'px';
+    const ox = e.clientX - r.left, oy = e.clientY - r.top;
+    function move(ev){
+      const nx = Math.min(Math.max(-r.width + 90, ev.clientX - ox), window.innerWidth - 90);
+      const ny = Math.min(Math.max(0, ev.clientY - oy), window.innerHeight - 44);
+      win.style.left = nx + 'px'; win.style.top = ny + 'px';
+    }
+    function up(){ head.removeEventListener('pointermove', move); }
+    head.setPointerCapture && head.setPointerCapture(e.pointerId);
+    head.addEventListener('pointermove', move);
+    head.addEventListener('pointerup', up, { once: true });
+    head.addEventListener('pointercancel', up, { once: true });
+  });
+
+  /* 右下角缩放 */
+  rz.addEventListener('pointerdown', function(e){
+    if (win.classList.contains('full')) return;
+    e.preventDefault();
+    const r = win.getBoundingClientRect(), sx = e.clientX, sy = e.clientY;
+    function move(ev){
+      const w = Math.min(Math.max(300, r.width + ev.clientX - sx), window.innerWidth - 8);
+      const h = Math.min(Math.max(220, r.height + ev.clientY - sy), window.innerHeight - 8);
+      win.style.width = w + 'px'; win.style.height = h + 'px';
+    }
+    function up(){ rz.removeEventListener('pointermove', move); }
+    rz.setPointerCapture && rz.setPointerCapture(e.pointerId);
+    rz.addEventListener('pointermove', move);
+    rz.addEventListener('pointerup', up, { once: true });
+    rz.addEventListener('pointercancel', up, { once: true });
+  });
+})();
+</script>
+</body>
+</html>
